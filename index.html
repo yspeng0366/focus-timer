@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>番茄专注钟</title>
+<style>body{font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;background:#fff7ed;color:#431407}main{text-align:center}h1{font-size:28px}#t{font-size:96px;font-weight:700;font-variant-numeric:tabular-nums}button{font-size:18px;padding:10px 28px;margin:6px;border:0;border-radius:999px;background:#ea580c;color:#fff;cursor:pointer}button.alt{background:#fed7aa;color:#7c2d12}p{color:#9a3412}</style></head>
+<body><main><h1>🍅 番茄专注钟</h1><div id="t">25:00</div>
+<button id="go">开始专注</button><button class="alt" id="reset">重置</button>
+<p id="msg">专注 25 分钟，休息 5 分钟</p></main>
+<script>
+let left=1500,timer=null,rest=false;
+const t=document.getElementById('t'),msg=document.getElementById('msg'),go=document.getElementById('go');
+function draw(){t.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0')}
+go.onclick=()=>{if(timer){clearInterval(timer);timer=null;go.textContent='继续';return}
+go.textContent='暂停';timer=setInterval(()=>{left--;if(left<0){rest=!rest;left=rest?300:1500;msg.textContent=rest?'休息一下，5 分钟':'新一轮专注开始'}draw()},1000)};
+document.getElementById('reset').onclick=()=>{clearInterval(timer);timer=null;rest=false;left=1500;go.textContent='开始专注';msg.textContent='专注 25 分钟，休息 5 分钟';draw()};
+draw();
+</script></body></html>
